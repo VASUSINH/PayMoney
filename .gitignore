@@ -6,7 +6,7 @@ build/
 .mvn/wrapper/maven-wrapper.jar
 
 # Environment files and secrets
-environmentFile.env
+.env
 .env
 .env.*
 !.env.example

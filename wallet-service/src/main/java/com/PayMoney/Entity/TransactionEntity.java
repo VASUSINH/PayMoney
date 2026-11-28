@@ -46,5 +46,12 @@ public class TransactionEntity {
         @Column(name = "payment_id")
         private Long paymentId;
 
+        @Enumerated(EnumType.STRING)
+        @Column(nullable = false)
+        private TransactionCategory category = TransactionCategory.OTHER;
+
+        @Column(length = 500)
+        private String description;
+
     }
 

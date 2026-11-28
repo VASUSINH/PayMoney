@@ -1,11 +1,9 @@
-# syntax=docker/dockerfile:1
 FROM maven:3.9-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
 COPY . .
 
-# Shared Maven cache + download retries (survives flaky connections)
 RUN --mount=type=cache,target=/root/.m2 \
     mvn -B -pl config-server -am clean package -DskipTests \
     -Dmaven.wagon.http.retryHandler.count=10 \

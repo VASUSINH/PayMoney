@@ -2,7 +2,7 @@ name: paymoney
 
 x-service: &service
   restart: on-failure
-  env_file: environmentFile.env
+  env_file: .env
   networks: [paymoney-net]
 
 x-infra-env: &infra-env
@@ -185,9 +185,30 @@ services:
       kafka:
         condition: service_healthy
 
+  ai-service:
+    <<: *service
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+    environment:
+      <<: *infra-env
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    ports:
+      - "8085:8085"
+    depends_on:
+      config-server:
+        condition: service_healthy
+      discovery-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+
+
 networks:
   paymoney-net:
 
 volumes:
   postgres-data:
   kafka-data:
+

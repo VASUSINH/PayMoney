@@ -28,6 +28,7 @@
 		<module>wallet-service</module>
 		<module>payment-service</module>
 		<module>audit-service</module>
+		<module>ai-service</module>
 	</modules>
 
 	<dependencyManagement>
